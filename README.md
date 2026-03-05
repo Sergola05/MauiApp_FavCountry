@@ -59,40 +59,18 @@ dotnet run -f net10.0-windows10.0.19041.0
 
 ## Скриншоты
 
-После запуска приложения сделайте снимки экрана и поместите их в папку `docs/screenshots` (или замените ссылки ниже на свои файлы).
-
 1. **Главный экран — список стран**  
-   ![Список стран](docs/screenshots/01-countries.png)  
-   *Загрузка списка стран, поиск, отображение флага, названия, региона и населения.*
+<img width="1878" height="744" alt="image" src="https://github.com/user-attachments/assets/3d1f94f0-9eda-4117-9a45-72d6fcf3a5a7" />
 
 2. **Деталь страны**  
-   ![Деталь страны](docs/screenshots/02-detail.png)  
-   *Флаг, название, население, регион, столица, языки и кнопка избранного.*
+<img width="1890" height="643" alt="image" src="https://github.com/user-attachments/assets/4d66089e-9b4b-4e6d-923a-e5199f435fa3" />
 
 3. **Избранное**  
-   ![Избранное](docs/screenshots/03-favorites.png)  
-   *Список избранных стран из SQLite; свайп для удаления.*
+<img width="1856" height="346" alt="image" src="https://github.com/user-attachments/assets/77f9ed7a-2d1e-4fa4-aaba-319adc460afe" />
+<img width="1893" height="658" alt="image" src="https://github.com/user-attachments/assets/38d8ed97-40ae-4dcc-88b0-4b4f4db56668" />
+
 
 4. **Настройки**  
-   ![Настройки](docs/screenshots/04-settings.png)  
-   *Тёмная тема, уведомления, информация о приложении.*
+<img width="1907" height="752" alt="image" src="https://github.com/user-attachments/assets/e738fcd4-03ee-4b9e-92e8-e2b0d76fbdc7" />
 
-Если папки или файлов ещё нет, создайте их и добавьте скриншоты. В README можно оставить заглушки путей выше и заменить после добавления изображений.
 
----
-
-## Публичный репозиторий
-
-Ссылка на репозиторий (замените на свой):
-
-```text
-https://github.com/YOUR_USERNAME/MauiApp_Project
-```
-
-После публикации репозитория подставьте сюда реальный URL и при необходимости обновите пути к скриншотам в README (например, `https://github.com/.../blob/main/docs/screenshots/01-countries.png`).
-
----
-
-## Лицензия
-
-MIT (или укажите свою).
