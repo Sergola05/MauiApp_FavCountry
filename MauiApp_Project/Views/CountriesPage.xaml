@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp_Project.ViewModels"
+             xmlns:models="clr-namespace:MauiApp_Project.Models"
+             x:Class="MauiApp_Project.Views.CountriesPage"
+             x:DataType="vm:CountriesViewModel"
+             Title="Страны">
+
+    <Grid RowDefinitions="Auto,*" Padding="16,8">
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <SearchBar Placeholder="Поиск по названию или региону"
+                       Text="{Binding SearchText, Mode=TwoWay}"
+                       SearchCommand="{Binding SearchCommand}"
+                       Margin="0,0,0,4"/>
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding IsErrorMessageVisible}"
+                   TextColor="{StaticResource Magenta}"
+                   FontSize="13"/>
+        </VerticalStackLayout>
+
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding IsBusy}"
+                     Command="{Binding RefreshCommand}">
+            <Grid>
+                <VerticalStackLayout IsVisible="{Binding IsBusy}" HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" HorizontalOptions="Center"/>
+                    <Label Text="Загрузка списка стран…" FontSize="14" TextColor="{StaticResource Gray500}" HorizontalOptions="Center"/>
+                    <Label Text="{Binding LoadingHint}" FontSize="12" TextColor="{StaticResource Gray400}" HorizontalOptions="Center" HorizontalTextAlignment="Center" MaxLines="2"/>
+                </VerticalStackLayout>
+                <CollectionView x:Name="CountriesList" ItemsSource="{Binding Countries}"
+                                SelectionMode="Single"
+                                IsVisible="{Binding IsListVisible}"
+                                SelectionChanged="OnCountrySelected">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Country">
+                            <Frame Padding="12,10" Margin="0,4" BorderColor="{StaticResource Gray200}">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                    <Image Source="{Binding FlagUrl}" WidthRequest="48" HeightRequest="32"
+                                           Aspect="AspectFill" VerticalOptions="Center"/>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                        <Label Text="{Binding DisplayName}" FontAttributes="Bold" FontSize="15"/>
+                                        <Label Text="{Binding Region}" FontSize="12" TextColor="{StaticResource Gray500}"/>
+                                        <Label FontSize="12" TextColor="{StaticResource Gray500}">
+                                            <Label.Text>
+                                                <Binding Path="Population" StringFormat="{}{0:N0} чел."/>
+                                            </Label.Text>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </RefreshView>
+    </Grid>
+</ContentPage>

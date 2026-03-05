@@ -1,0 +1,12 @@
+namespace MauiApp_Project.Services;
+
+/// <summary>
+/// Реализация хранения настроек через MAUI Preferences.
+/// </summary>
+public class PreferencesService : IPreferencesService
+{
+    public bool Get(string key, bool defaultValue) => Preferences.Default.Get(key, defaultValue);
+    public void Set(string key, bool value) => Preferences.Default.Set(key, value);
+    public string Get(string key, string defaultValue) => Preferences.Default.Get(key, defaultValue);
+    public void Set(string key, string value) => Preferences.Default.Set(key, value);
+}

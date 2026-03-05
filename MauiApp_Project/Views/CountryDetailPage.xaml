@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp_Project.ViewModels"
+             x:Class="MauiApp_Project.Views.CountryDetailPage"
+             x:DataType="vm:CountryDetailViewModel"
+             Title="Страна">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,*" Padding="16">
+            <ActivityIndicator Grid.Row="0" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Center"/>
+            <VerticalStackLayout Grid.Row="1" Spacing="12" IsVisible="{Binding IsContentVisible}">
+                <Label Text="{Binding ErrorMessage}" IsVisible="{Binding IsErrorMessageVisible}"
+                       TextColor="{StaticResource Magenta}" FontSize="14"/>
+                <Image Source="{Binding Country.FlagUrl}" HeightRequest="120" Aspect="AspectFit" HorizontalOptions="Center"/>
+                <Label Text="{Binding Country.DisplayName}" FontAttributes="Bold" FontSize="22" HorizontalTextAlignment="Center"/>
+                <Label HorizontalTextAlignment="Center">
+                    <Label.Text>
+                        <Binding Path="Country.Population" StringFormat="Население: {{0:N0}}"/>
+                    </Label.Text>
+                </Label>
+                <Label>
+                    <Label.Text>
+                        <Binding Path="Country.Region" StringFormat="Регион: {0}"/>
+                    </Label.Text>
+                </Label>
+                <Label>
+                    <Label.Text>
+                        <Binding Path="Country.Subregion" StringFormat="Субрегион: {0}"/>
+                    </Label.Text>
+                </Label>
+                <Label>
+                    <Label.Text>
+                        <Binding Path="Country.Capital" Converter="{StaticResource CollectionToStr}" ConverterParameter="Столица: "/>
+                    </Label.Text>
+                </Label>
+                <Label>
+                    <Label.Text>
+                        <Binding Path="Country.Languages" Converter="{StaticResource CollectionToStr}" ConverterParameter="Языки: "/>
+                    </Label.Text>
+                </Label>
+                <Button Text="{Binding FavoriteButtonText}" Command="{Binding ToggleFavoriteCommand}" Margin="0,8,0,0"/>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

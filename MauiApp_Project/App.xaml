@@ -1,0 +1,19 @@
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiApp_Project"
+             xmlns:conv="clr-namespace:MauiApp_Project.Converters"
+             x:Class="MauiApp_Project.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <conv:StringNotEmptyConverter x:Key="StringNotEmpty"/>
+            <conv:InvertBoolConverter x:Key="InvertBool"/>
+            <conv:NullToInvisibleConverter x:Key="NullToInvisible"/>
+            <conv:CollectionToStrConverter x:Key="CollectionToStr"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

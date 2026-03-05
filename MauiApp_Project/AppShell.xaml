@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="MauiApp_Project.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:MauiApp_Project.Views"
+       Title="Country Explorer"
+       Shell.FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <ShellContent Title="Страны" Icon="dotnet_bot.png" Route="Countries"
+                      ContentTemplate="{DataTemplate views:CountriesPage}" />
+        <ShellContent Title="Избранное" Icon="dotnet_bot.png" Route="Favorites"
+                      ContentTemplate="{DataTemplate views:FavoritesPage}" />
+        <ShellContent Title="Настройки" Icon="dotnet_bot.png" Route="Settings"
+                      ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </TabBar>
+</Shell>

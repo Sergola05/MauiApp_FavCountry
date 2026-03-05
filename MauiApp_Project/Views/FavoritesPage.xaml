@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp_Project.ViewModels"
+             xmlns:models="clr-namespace:MauiApp_Project.Models"
+             x:Class="MauiApp_Project.Views.FavoritesPage"
+             x:DataType="vm:FavoritesViewModel"
+             Title="Избранное">
+
+    <Grid RowDefinitions="Auto,*">
+        <Label Grid.Row="0" Text="Здесь хранятся сохранённые страны (SQLite)."
+               Margin="16,8" FontSize="13" TextColor="{StaticResource Gray500}"/>
+        <RefreshView Grid.Row="1" IsRefreshing="{Binding IsBusy}" Command="{Binding LoadCommand}">
+            <Grid>
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                <VerticalStackLayout IsVisible="{Binding IsEmpty}" VerticalOptions="Center" HorizontalOptions="Center">
+                    <Label Text="Нет избранных стран" FontSize="16" TextColor="{StaticResource Gray500}"/>
+                    <Label Text="Добавляйте их со страницы страны." FontSize="13" TextColor="{StaticResource Gray400}"/>
+                </VerticalStackLayout>
+                <CollectionView x:Name="FavoritesList" ItemsSource="{Binding Items}" IsVisible="{Binding IsListVisible}"
+                                SelectionMode="Single" SelectionChanged="OnFavoriteSelected">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:FavoriteCountry">
+                            <SwipeView>
+                                <SwipeView.RightItems>
+                                    <SwipeItem x:Name="SwipeDelete" Text="Удалить" BackgroundColor="{StaticResource Magenta}" Invoked="OnSwipeDeleteInvoked"/>
+                                </SwipeView.RightItems>
+                                <Frame Padding="12,10" Margin="16,4" BorderColor="{StaticResource Gray200}">
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                        <Image Source="{Binding FlagUrl}" WidthRequest="48" HeightRequest="32" Aspect="AspectFill" VerticalOptions="Center"/>
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                            <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="15"/>
+                                            <Label Text="{Binding Region}" FontSize="12" TextColor="{StaticResource Gray500}"/>
+                                            <Label FontSize="12" TextColor="{StaticResource Gray500}">
+                                                <Label.Text>
+                                                    <Binding Path="Population" StringFormat="{}{0:N0} чел."/>
+                                                </Label.Text>
+                                            </Label>
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Frame>
+                            </SwipeView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </RefreshView>
+    </Grid>
+</ContentPage>
